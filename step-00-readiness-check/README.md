@@ -209,7 +209,9 @@ Locally from `.dev.vars` (ignored by git; commit `.dev.vars.example` with placeh
 
 **Outside the book** (it covers making new keys after a leak, in F0 and chapter 18, but not cleaning a key out of a public repo's history): [GitHub: Removing sensitive data from a repository](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository).
 
-### 7. Working with Claude in a Claude project
+er awake.** When Claude works in your local folder, it works on your computer, so a long run or a scheduled task stops if the computer goes to sleep. In Claude Desktop, open **Settings → Desktop app** and turn on **Keep computer awake**. Two limits: closing a laptop's lid still puts it to sleep, and cloud sessions don't need this setting. For a job that must keep running with the lid closed, use a cloud session on your GitHub fork instead ([How we work](../README.md#how-we-work-local-first-human-in-the-loop), step 5).
+
+**3. Record your results.**### 7. Working with Claude in a Claude project
 
 **You're ready if you can** set up a Claude project with your local folder and your GitHub fork, start a thread in it, read a plan before approving it, approve or refuse a permission request, keep Claude from committing, and use a skill.
 
@@ -259,9 +261,7 @@ Your fork of the bootcamp, cloned locally and added, with your GitHub fork, to a
 I'm starting the CCDV-F Bootcamp. Before we change anything, check my setup: run node --version, npm --version, git --version and npx wrangler --version, and tell me if any of them is missing, or if Node.js is older than version 24. Then tell me which of the bootcamp's skills (build-mcp-server, build-mcp-app, build-mcpb) you can use here and what each one is for, in one sentence each. Don't edit any files yet, and never commit or push.
 ```
 
-> 💡 **Tip: keep your computer awake.** When Claude works in your local folder, it works on your computer, so a long run or a scheduled task stops if the computer goes to sleep. In Claude Desktop, open **Settings → Desktop app** and turn on **Keep computer awake**. Two limits: closing a laptop's lid still puts it to sleep, and cloud sessions don't need this setting. For a job that must keep running with the lid closed, use a cloud session on your GitHub fork instead ([How we work](../README.md#how-we-work-local-first-human-in-the-loop), step 5).
-
-**3. Record your results.**
+> 💡 **Tip: keep your comput
 
 ```text
 Create step-00-readiness-check/NOTES.md (leave README.md alone, because it belongs to the bootcamp). Add my tool versions from the last check, then a table with one row for each of the seven checks in step-00-readiness-check/README.md, with columns "Check", "Passed?" and "What I read". I'll tell you my answers for each row. Don't commit or push: I'll do that myself in GitHub Desktop.

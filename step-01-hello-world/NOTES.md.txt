@@ -1,0 +1,7 @@
+ https://learn-mcp-step-01.hina-mcp.workers.dev/mcp
+ 2 tools (greet, get_time), Cloudflare Worker par.
+ npm install, npm test, npm run dev.
+ OpenCode ne ki (jaise har request par naya server).
+ChatGPT: "Free plan par custom connector test nahi kiya."
+
+i leanrd intersting finally, and paid program is really a fatighue in all my project.
