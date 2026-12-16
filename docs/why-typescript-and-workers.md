@@ -20,7 +20,7 @@ In a connector-native MCP app, Claude or ChatGPT does the understanding, reasoni
 
 Traditional AI engineering isn't disappearing. A new kind of AI application engineering is growing beside it, and this bootcamp trains you for that one.
 
-Look at what Stockroom's sales assistant needs, across the bootcamp's 21 steps: sign people in, read and write each company's records in Postgres, define tools and their schemas, enforce roles and business rules, show interactive screens, run background jobs and keep audit logs. None of that needs Python's machine learning libraries, because the model is already in Claude or ChatGPT. If your app ever does need its own model calls, the major model APIs have official TypeScript SDKs too.
+Look at what Stockroom's sales assistant needs, across the bootcamp's 21 build steps: sign people in, read and write each company's records in Postgres, define tools and their schemas, enforce roles and business rules, show interactive screens, run background jobs and keep audit logs. None of that needs Python's machine learning libraries, because the model is already in Claude or ChatGPT. If your app ever does need its own model calls, the major model APIs have official TypeScript SDKs too.
 
 ## TypeScript by default
 
@@ -34,6 +34,24 @@ Look at what Stockroom's sales assistant needs, across the bootcamp's 21 steps: 
 | Type checking at build time | Built in | Optional tools (Pyright, mypy) |
 | Running on Cloudflare Workers | First-class | Supported through Pyodide, with package limits |
 | Better Auth | Native (it is a TypeScript library) | Needs a separate service or another auth library |
+
+### Most of the work is harness engineering
+
+Two different jobs are both called AI engineering. **Model engineering** builds the model: training, fine-tuning, research and data science, and Python is its language. **Harness engineering** builds the software that puts a model to work: the agent loop, tools, MCP servers, screens, memory, approvals and tests. An FDE puts existing models to work for a client, so nearly everything in this bootcamp, and in Part II, is harness work, and TypeScript is its default.
+
+The teams who build harnesses point the same way. Claude Code (Anthropic), Gemini CLI (Google), Qwen Code (Alibaba), Pi, OpenCode and OpenClaw are written mainly in TypeScript; Codex CLI and goose in Rust; Aider, Hermes Agent and Mistral Vibe in Python (from each project's GitHub repository, as of 1 December 2026). It is a sample, not a market survey. GitHub's [Octoverse 2025 report](https://github.blog/news-insights/octoverse/octoverse-a-new-developer-joins-github-every-second-as-ai-leads-typescript-to-1/) also found that TypeScript overtook Python and JavaScript as the most used language on GitHub in August 2025, as developers moved to typed languages that make coding with agents more reliable. The book sets out the full argument in [Why TypeScript is the default language](https://agentfactory.panaversity.org/building-ai-workers/overview/#why-typescript-is-the-default-language).
+
+### TypeScript checks the code, Zod checks the data
+
+| TypeScript | Zod |
+| --- | --- |
+| Checks your code while you build | Checks the data that actually arrives |
+| Catches programming mistakes | Catches invalid input from outside |
+| Types disappear when the code runs | Schemas are still there when the code runs |
+
+An MCP server takes in data no one wrote by hand: a model's tool call, a client's request, a row from a file. A model's output can't be assumed valid, so every tool checks its input when it runs, and Zod is how this bootcamp does it. One Zod schema gives you the TypeScript type (`z.infer`), the runtime check (`safeParse`), the business limits on each value (`.int().positive()`), and the JSON Schema the model reads in the tool definition. Zod is to TypeScript what Pydantic is to Python. The official [MCP TypeScript SDK](https://ts.sdk.modelcontextprotocol.io/), the Claude Agent SDK, the OpenAI Agents SDK and Vercel's AI SDK all build on it, and it was downloaded about 432 million times from [npm](https://www.npmjs.com/package/zod) in the last week of November 2026. Valibot, ArkType and TypeBox are good alternatives, but none is as widely built on.
+
+A schema checks the shape of data, not who sent it. Sign-in, roles and tenant isolation (steps 4 to 7) are separate checks, and a Zod schema never replaces them.
 
 ### One language from the screen to the data
 
@@ -50,16 +68,16 @@ An MCP App's screens are web pages, so they are written in JavaScript or TypeScr
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/diagram-typecheck-loop-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="../assets/diagram-typecheck-loop-light.png">
-  <img src="../assets/diagram-typecheck-loop-light.png" alt="The type-check loop. Claude writes code; npm run typecheck, which runs wrangler types and then tsc, checks it; on errors Claude fixes the code and the check runs again; once it passes, Vitest tests run in the Workers runtime, and a failing test also goes back to Claude; when tests pass, you review the diff in GitHub Desktop and commit." width="100%">
+  <img src="../assets/diagram-typecheck-loop-light.png" alt="The type-check loop. Claude writes code; npm run typecheck, which runs cf workers types and then tsc, checks it; on errors Claude fixes the code and the check runs again; once it passes, Vitest tests run in the Workers runtime, and a failing test also goes back to Claude; when tests pass, you review the diff in GitHub Desktop and commit." width="100%">
 </picture>
 
-In this bootcamp Claude writes most of the code and you direct and review it. Every check that runs before you look makes that safer, and the type checker is the cheapest one: it needs no deploy, no test data and no client. Each step's `typecheck` script (`wrangler types && tsc`, set up in step 1) catches a wrong field name, a missing binding or a tool result in the wrong shape, and Claude fixes it before the tests run. Python can do the same with Pyright or mypy and Pydantic, but in TypeScript the check is part of the normal build, so every learner and every agent runs it.
+In this bootcamp Claude writes most of the code and you direct and review it. Every check that runs before you look makes that safer, and the type checker is the cheapest one: it needs no deploy, no test data and no client. Each step's `typecheck` script (`cf workers types && tsc`, set up in step 1) catches a wrong field name, a missing binding or a tool result in the wrong shape, and Claude fixes it before the tests run. Python can do the same with Pyright or mypy and Pydantic, but in TypeScript the check is part of the normal build, so every learner and every agent runs it.
 
 ### And Python?
 
 Cloudflare now supports [Python Workers](https://developers.cloudflare.com/workers/languages/python/). They run on [Pyodide](https://developers.cloudflare.com/workers/languages/python/how-python-workers-work/), CPython compiled to WebAssembly inside a V8 isolate, and support pure-Python packages plus those built for Pyodide, so not every PyPI package works. The book writes its lab connector in both TypeScript and Python ([17.6 How do you trust a connector an agent wrote?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/specify-generate-verify/)) to show that MCP doesn't depend on the language. This bootcamp picks one, so you go deep in it.
 
-**Our default:** TypeScript for AI application engineering. Python for machine learning, scientific computing and heavy data processing.
+**Our default:** TypeScript for harness and AI application engineering. Python for model engineering: machine learning, scientific computing and heavy data processing. Python became the language of building AI; TypeScript is becoming the language of putting AI to work.
 
 ## Workers by default
 
@@ -91,7 +109,7 @@ On Workers you pay for requests and [CPU time](https://developers.cloudflare.com
 
 ### From infrastructure engineering to business engineering
 
-A container setup asks you to understand Dockerfiles and images, registries, runtimes, load balancing, scaling policies, monitoring and operating system dependencies. Managed platforms hide some of that. On Workers you write the app, declare its bindings in the Wrangler config and run `wrangler deploy`. When agents write more of the code, your attention is what's scarce, and it belongs on the client's business: tool contracts, data design, tenant isolation, governance and evals.
+A container setup asks you to understand Dockerfiles and images, registries, runtimes, load balancing, scaling policies, monitoring and operating system dependencies. Managed platforms hide some of that. On Workers you write the app, declare its bindings in a typed `cloudflare.config.ts` and run `cf deploy`. Even the configuration is TypeScript, so the type checker catches a wrong binding before you deploy. When agents write more of the code, your attention is what's scarce, and it belongs on the client's business: tool contracts, data design, tenant isolation, governance and evals.
 
 ### And Google Cloud Run?
 
