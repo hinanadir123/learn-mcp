@@ -1,0 +1,10 @@
+https://learn-mcp-step-02.hina-mcp.workers.dev/mcp
+
+(4 notes tools, KV
+
+4 tools: list_notes (sab notes dikhata hai), get_note (ek note parhta hai), create_note (naya note), delete_note (hata deta hai).
+
+whta i learned , difficulties was nothing , was intersting alot, na deasier, KV was new thing to understand
+Learned: Tool ka naam aur description model ke liye prompt hota hai, aur notes Worker ki memory me nahi, Cloudflare KV me rakhte hain kyunke Worker ki kai copies chalti hain.
+Hard: Kuch khaas mushkil nahi thi, step interesting aur asaan laga. KV naya concept tha, usay samajhna padha.
+Next: Step 03 me resources aur prompts seekhne hain, aur ye ke tool, resource ya prompt me se kab kya use karna hai.
